@@ -16,6 +16,23 @@ command -v hyprctl >/dev/null 2>&1 || exit 0
 
 log() { echo "[hypr-unstick] $*" >&2; }
 
+# When the session reports unlocked, any surviving locker is an orphan that
+# lost its lock surface (typically across suspend/resume). Leaving it alive
+# makes pidof-based lock commands believe a lock is still active.
+reap_orphan_lockers() {
+  for locker in hyprlock swaylock; do
+    for pid in $(pgrep -x "$locker" 2>/dev/null); do
+      age="$(ps -o etimes= -p "$pid" 2>/dev/null | tr -d ' ')"
+      # Give a just-launched locker a moment to acquire the session lock.
+      [ "${age:-0}" -ge 3 ] || continue
+      log "terminating orphaned $locker process $pid"
+      kill "$pid" 2>/dev/null || true
+      sleep 0.2
+      kill -9 "$pid" 2>/dev/null || true
+    done
+  done
+}
+
 # Don't trust an inherited HYPRLAND_INSTANCE_SIGNATURE — it can be stale
 # (e.g. from a shell started before a compositor restart). `--instance 0`
 # targets whatever Hyprland instance is actually live, which is simpler and
@@ -27,7 +44,8 @@ try_clear() {
 result="$(try_clear)"
 
 if echo "$result" | grep -q "session is not locked"; then
-  # Nothing stuck — normal path, exit quietly.
+  # Nothing stuck, but a ghost locker may still be holding the pid guard.
+  reap_orphan_lockers
   exit 0
 fi
 

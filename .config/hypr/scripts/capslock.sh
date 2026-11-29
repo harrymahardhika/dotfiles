@@ -5,5 +5,8 @@
 if grep -q "1" /sys/class/leds/*::capslock/brightness 2>/dev/null; then
     echo "󰪛 CAPS LOCK"
 else
-    echo ""
+    # hyprlock treats a completely empty label as a pending resource and
+    # spams "Trying to update label..." on every dynamic-label refresh.
+    # A single space is visually empty but keeps the label non-empty.
+    echo " "
 fi
