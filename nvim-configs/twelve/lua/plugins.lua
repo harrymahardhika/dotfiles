@@ -20,7 +20,6 @@ local module_names = {
   "lsp",
   "markdown",
   "mini",
-  "neotest",
   "oil",
   "text-case",
   "wakatime",

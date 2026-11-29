@@ -145,36 +145,52 @@ return {
 
     -- TypeScript/Vue Setup
     --
-    -- pnpm bin -g is slow (~300-900ms); run it once and share across all lookups.
+    -- Resolve global package locations once. `pnpm bin -g` / `npm root -g`
+    -- shell out, so keep their results here instead of re-running them per
+    -- lookup. Shim targets are read in Lua rather than spawning `grep`.
     local pnpm_bin = (function()
       local r = vim.fn.trim(vim.fn.system("pnpm bin -g 2>/dev/null"))
       return (vim.v.shell_error == 0 and r ~= "") and r or nil
     end)()
+    local npm_global = vim.fn.trim(vim.fn.system("npm root -g 2>/dev/null"))
+    if npm_global == "" then
+      npm_global = nil
+    end
 
+    local shim_cache = {}
     local function pnpm_global_root(bin_name)
+      if shim_cache[bin_name] ~= nil then
+        return shim_cache[bin_name] or nil
+      end
       if not pnpm_bin then
+        shim_cache[bin_name] = false
         return nil
       end
+
       local wrapper = pnpm_bin .. "/" .. bin_name
-      if not vim.uv.fs_stat(wrapper) then
+      local file = io.open(wrapper, "r")
+      if not file then
+        shim_cache[bin_name] = false
         return nil
       end
-      local line =
-        vim.fn.trim(vim.fn.system("grep -o 'cmd-shim-target=.*' " .. vim.fn.shellescape(wrapper) .. " 2>/dev/null"))
-      local target = line:match("cmd%-shim%-target=(.+)")
+      local content = file:read("*a")
+      file:close()
+      local target = content and content:match("cmd%-shim%-target=(.+)")
       if not target then
+        shim_cache[bin_name] = false
         return nil
       end
       -- NOTE: pnpm shims embed targets like
       -- `.../node_modules/<pkg>/./bin/<bin>.js`. The `/./` must be normalized
       -- lexically (no symlink resolution) before `:h:h`, otherwise the result
       -- keeps a trailing `/.` and every later `:h:h` is off by one directory.
-      return vim.fs.normalize(vim.fn.fnamemodify(vim.fn.trim(target), ":h:h"))
+      local root = vim.fs.normalize(vim.fn.fnamemodify(vim.fn.trim(target), ":h:h"))
+      shim_cache[bin_name] = root
+      return root
     end
 
-    local npm_global = vim.fn.trim(vim.fn.system("npm root -g 2>/dev/null"))
     local vue_language_server_path = pnpm_global_root("vue-language-server")
-      or (npm_global ~= "" and npm_global .. "/@vue/language-server" or nil)
+      or (npm_global and npm_global .. "/@vue/language-server" or nil)
       or "/usr/lib/node_modules/@vue/language-server"
 
     -- @vue/typescript-plugin must be resolvable from `location`. With npm it sits
@@ -202,7 +218,7 @@ return {
 
     local vue_ts_plugin_path = find_vue_ts_plugin(vue_language_server_path)
 
-    local ts_root = pnpm_global_root("tsc") or (npm_global ~= "" and npm_global .. "/typescript" or nil)
+    local ts_root = pnpm_global_root("tsc") or (npm_global and npm_global .. "/typescript" or nil)
     local vue_typescript_sdk = ts_root and (ts_root .. "/lib") or nil
     local has_vue_plugin = vim.uv.fs_stat(vue_language_server_path) ~= nil
     local has_vue_sdk = vue_typescript_sdk ~= nil and vim.uv.fs_stat(vue_typescript_sdk) ~= nil

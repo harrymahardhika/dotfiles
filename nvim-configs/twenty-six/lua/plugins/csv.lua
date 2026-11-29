@@ -15,6 +15,10 @@ return {
     "RainbowDelimQuoted",
     "RainbowMultiDelim",
   },
+  keys = {
+    { "<leader>ra", ":RainbowAlign<CR>", desc = "Rainbow align" },
+    { "<leader>rs", ":RainbowShrink<CR>", desc = "Rainbow shrink" },
+  },
   config = function()
     require("rainbow_csv").setup()
 
@@ -25,8 +29,5 @@ return {
       vim.cmd.setlocal("nonumber")
       vim.cmd.setlocal("norelativenumber")
     end
-
-    vim.keymap.set("n", "<leader>ra", ":RainbowAlign<CR>", { desc = "Rainbow align" })
-    vim.keymap.set("n", "<leader>rs", ":RainbowShrink<CR>", { desc = "Rainbow shrink" })
   end,
 }

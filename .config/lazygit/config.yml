@@ -19,8 +19,8 @@ gui:
       - '#dcd7ba'
     searchingActiveBorderColor:
       - '#e6c384'
-  authorColors:
-    '*': '#8992b2'
+    authorColors:
+      '*': '#8992b2'
   showIcons: true
   nerdFontsVersion: "3"
   showRandomTip: false
@@ -39,9 +39,11 @@ git:
   ignoreWhitespaceInDiffView: true
   # Use delta for a better diff view. Requires delta to be installed.
   # https://github.com/dandavison/delta
-  pagers:
+  diffRenderers:
     - colorArg: always
       # pager: delta --dark --paging=never
+
+      type: rawGit
 refresher:
   # The default refresh interval is 10. 5 is a bit frequent and might
   # use unnecessary resources, but this is a personal preference.

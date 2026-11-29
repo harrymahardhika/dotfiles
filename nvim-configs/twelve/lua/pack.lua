@@ -281,7 +281,18 @@ local function once_autocmd(events, group_name, callback)
 end
 
 local function setup_lazy_events(spec)
-  if spec.event then
+  -- Native Neovim has no lazy.nvim-style `VeryLazy` event; schedule the load
+  -- just after VimEnter so heavy plugins stay off the startup path.
+  if spec.event == "VeryLazy" then
+    vim.api.nvim_create_autocmd("VimEnter", {
+      once = true,
+      callback = function()
+        vim.defer_fn(function()
+          load_plugin(spec.name)
+        end, 0)
+      end,
+    })
+  elseif spec.event then
     local events = type(spec.event) == "table" and spec.event or { spec.event }
     once_autocmd(events, "TwelvePackEvent_" .. spec.name, function()
       load_plugin(spec.name)

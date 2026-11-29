@@ -1,7 +1,8 @@
 local M = {}
 
 M.defaults = {
-  lazy = false,
+  -- Plugins that must be present at startup opt out explicitly (colorscheme, Oil).
+  lazy = true,
 }
 
 M.ui = {
