@@ -1,32 +1,38 @@
 # i3 Config (v4)
+# Portable X11 setup: targets i3 4.14+ (Ubuntu 20.04+ and Arch).
+# Distro-specific programs are guarded in autostart.sh / launch.sh, so a
+# missing Arch-only package will not break the session on Ubuntu.
+#
+# Ubuntu packages for the full experience:
+#   apt install i3 i3lock rofi dunst picom polybar flameshot xss-lock \
+#     x11-xserver-utils xinput xdg-utils dex feh udiskie pulseaudio-utils \
+#     imagemagick
+# (a terminal and browser are auto-detected by launch.sh)
 
 ### --- Mod key ---
 set $mod Mod4
 
-### --- Font ---
+### --- Fonts ---
+# First font is primary; the rest are fallbacks for machines without Nerd Fonts.
 font pango:JetBrainsMono Nerd Font 8
+font pango:DejaVu Sans Mono 8
 
-### --- Variables ---
-set $terminal ghostty
-set $browser brave-browser-stable
-set $file_manager nautilus
+### --- Launchers (auto-detect installed applications) ---
+set $terminal $HOME/.config/i3/launch.sh terminal
+set $browser $HOME/.config/i3/launch.sh browser
+set $file_manager $HOME/.config/i3/launch.sh file-manager
 
-### --- Autostart applications ---
-exec --no-startup-id dex --autostart --environment i3
-exec --no-startup-id xss-lock --transfer-sleep-lock -- i3lock --nofork
-exec --no-startup-id $HOME/.config/i3/screen-settings.sh
-exec --no-startup-id $HOME/.config/i3/xinput-settings.sh
-exec --no-startup-id $HOME/.config/picom/launch.sh
-exec --no-startup-id feh --bg-scale --randomize ~/wallpapers
-exec --no-startup-id dunst
-exec --no-startup-id udiskie -n
-exec --no-startup-id dropbox start
-
-exec_always --no-startup-id $HOME/.config/polybar/launch.sh
-exec_always --no-startup-id bash -c "while true; do \"$HOME/.config/i3/battery-warning.sh\"; sleep 60; done"
+### --- Autostart ---
+# One-time, guarded startup (dex, locker, display/input, compositor, daemons).
+exec --no-startup-id $HOME/.config/i3/autostart.sh
+# Always-on helpers: bar, battery monitor, dynamic workspace placement.
+exec_always --no-startup-id bash -c 'command -v polybar >/dev/null 2>&1 && [ -x ~/.config/polybar/launch.sh ] && ~/.config/polybar/launch.sh'
+exec_always --no-startup-id $HOME/.config/i3/battery-warning.sh --loop
+exec_always --no-startup-id $HOME/.config/i3/setup-workspaces.sh
 
 ### --- Volume controls ---
-set $refresh_i3status killall -SIGUSR1 i3status
+# pkill is quiet when i3status is not installed/running (common on Ubuntu).
+set $refresh_i3status pkill -SIGUSR1 i3status 2>/dev/null || true
 bindsym XF86AudioRaiseVolume exec --no-startup-id pactl set-sink-volume @DEFAULT_SINK@ +10% && $refresh_i3status
 bindsym XF86AudioLowerVolume exec --no-startup-id pactl set-sink-volume @DEFAULT_SINK@ -10% && $refresh_i3status
 bindsym XF86AudioMute        exec --no-startup-id pactl set-sink-mute @DEFAULT_SINK@ toggle && $refresh_i3status
@@ -36,14 +42,15 @@ bindsym XF86AudioMicMute     exec --no-startup-id pactl set-source-mute @DEFAULT
 floating_modifier $mod
 bindsym $mod+Return exec $terminal
 bindsym $mod+m exec $browser
+bindsym $mod+Shift+f exec --no-startup-id $file_manager
 bindsym $mod+q kill
-bindsym $mod+Shift+w exec --no-startup-id ~/scripts/set-wallpaper.sh
+bindsym $mod+Shift+w exec --no-startup-id bash -c '[ -x ~/scripts/set-wallpaper.sh ] && ~/scripts/set-wallpaper.sh'
 bindsym $mod+d exec --no-startup-id rofi -show drun
-bindsym $mod+Shift+t exec --no-startup-id $HOME/.config/picom/toggle-transparency.sh
-bindsym $mod+a exec --no-startup-id brave-browser-stable --app=https://chatgpt.com
-bindsym $mod+Shift+a exec --no-startup-id brave-browser-stable --app=https://ticktick.com/webapp
-bindsym $mod+s exec --no-startup-id brave-browser-stable --app=https://web.whatsapp.com
-bindsym $mod+Shift+s exec --no-startup-id brave-browser-stable --app=https://web.telegram.org
+bindsym $mod+Shift+t exec --no-startup-id bash -c 'command -v picom >/dev/null 2>&1 && ~/.config/picom/toggle-transparency.sh'
+bindsym $mod+a exec --no-startup-id $HOME/.config/i3/launch.sh app https://chatgpt.com
+bindsym $mod+Shift+a exec --no-startup-id $HOME/.config/i3/launch.sh app https://ticktick.com/webapp
+bindsym $mod+s exec --no-startup-id $HOME/.config/i3/launch.sh app https://web.whatsapp.com
+bindsym $mod+Shift+s exec --no-startup-id $HOME/.config/i3/launch.sh app https://web.telegram.org
 
 ### --- Navigation ---
 bindsym $mod+h focus left
@@ -90,17 +97,9 @@ set $ws8 "8"
 set $ws9 "9"
 set $ws10 "10"
 
-### --- Assign workspaces to outputs ---
-workspace $ws1 output eDP-1
-workspace $ws2 output HDMI-2
-workspace $ws3 output HDMI-2
-workspace $ws4 output HDMI-2
-workspace $ws5 output HDMI-2
-workspace $ws6 output HDMI-2
-workspace $ws7 output HDMI-2
-workspace $ws8 output HDMI-2
-workspace $ws9 output HDMI-2
-workspace $ws10 output HDMI-2
+# No hardcoded output names: setup-workspaces.sh detects outputs with xrandr.
+# On a single display every workspace stays on that display.
+workspace_auto_back_and_forth yes
 
 ### --- Switch workspaces ---
 bindsym $mod+1 workspace number $ws1
@@ -125,6 +124,12 @@ bindsym $mod+Shift+7 move container to workspace number $ws7
 bindsym $mod+Shift+8 move container to workspace number $ws8
 bindsym $mod+Shift+9 move container to workspace number $ws9
 bindsym $mod+Shift+0 move container to workspace number $ws10
+
+### --- Move workspaces between displays ---
+bindsym $mod+Ctrl+Left  move workspace to output left
+bindsym $mod+Ctrl+Right move workspace to output right
+bindsym $mod+Ctrl+Up    move workspace to output up
+bindsym $mod+Ctrl+Down  move workspace to output down
 
 ### --- Other workspace settings ---
 focus_follows_mouse yes
@@ -151,8 +156,9 @@ bindsym $mod+Shift+e exec "i3-nagbar -t warning -m 'This will end your X session
 
 ### --- Lock screen and suspend ---
 # bindsym $mod+Shift+x exec systemctl suspend
-# bindsym $mod+Escape exec --no-startup-id i3lock -i $HOME/wallpapers/wallpaper-12.png
-bindsym $mod+Shift+x exec --no-startup-id i3lock -i $HOME/wallpapers/wallpaper-12.png
+# Uses a theme-aware wallpaper and falls back to plain i3lock if tools are missing.
+bindsym $mod+Escape exec --no-startup-id $HOME/.config/i3lock/lock.sh
+bindsym $mod+Shift+x exec --no-startup-id $HOME/.config/i3lock/lock.sh
 
 ### --- Resize mode ---
 bindsym $mod+r mode "resize"
@@ -173,12 +179,12 @@ mode "resize" {
 assign [class="vesktop"] 4
 
 ### --- Screenshot ---
-bindsym $mod+Shift+p exec --no-startup-id "/usr/bin/flameshot gui -c"
+bindsym $mod+Shift+p exec --no-startup-id bash -c 'command -v flameshot >/dev/null 2>&1 && flameshot gui -c'
 
 ### --- Polybar toggle ---
-bindsym $mod+b exec --no-startup-id "polybar-msg cmd toggle"
+bindsym $mod+b exec --no-startup-id bash -c 'command -v polybar-msg >/dev/null 2>&1 && polybar-msg cmd toggle'
 
-### --- Catppuccin theme colors ---
+### --- Catppuccin theme colors (mocha defaults) ---
 set $rosewater  #f5e0dc
 set $flamingo   #f2cdcd
 set $pink       #f5c2e7
