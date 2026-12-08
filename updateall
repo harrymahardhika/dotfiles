@@ -232,8 +232,8 @@ if command -v composer &> /dev/null; then
     composer global update --no-progress --profile || echo "⚠️  Composer global update failed, skipping..."
 fi
 
-# Update npm global packages
-if command -v npm &> /dev/null; then
+# Update npm global packages (skipped on Arch, where pacman owns these)
+if [ ! -f /etc/arch-release ] && command -v npm &> /dev/null; then
     echo "📦 Updating npm global packages..."
     sudo npm update -g --silent || echo "⚠️  npm global update failed, skipping..."
 fi

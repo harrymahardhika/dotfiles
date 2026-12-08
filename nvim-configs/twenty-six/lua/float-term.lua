@@ -118,15 +118,23 @@ local function toggle_terminal()
   end
 
   if not api.nvim_win_is_valid(state.floating.win) then
+    local prev_buf = state.floating.buf
     create_floating_window({ buf = state.floating.buf })
+
     if vim.bo[state.floating.buf].buftype ~= "terminal" then
+      local placeholder_buf = state.floating.buf
       vim.cmd.terminal()
       state.floating.buf = api.nvim_get_current_buf()
-      -- Set buffer options to allow easy quitting
       vim.bo[state.floating.buf].bufhidden = "hide"
       vim.bo[state.floating.buf].buflisted = false
       attach_termclose_autocmd(state.floating.buf)
+
+      -- create_floating_window made a scratch placeholder when prev_buf was invalid.
+      if prev_buf == -1 and api.nvim_buf_is_valid(placeholder_buf) and placeholder_buf ~= state.floating.buf then
+        pcall(api.nvim_buf_delete, placeholder_buf, { force = true })
+      end
     end
+
     apply_window_options(state.floating.win)
     vim.schedule(function()
       vim.cmd.startinsert()
@@ -152,17 +160,15 @@ api.nvim_create_autocmd("WinClosed", {
   end,
 })
 
--- Force close terminal buffers on quit
-api.nvim_create_autocmd("QuitPre", {
+-- Clean up terminal on real exit; QuitPre can fire on aborted quits.
+api.nvim_create_autocmd("ExitPre", {
   group = augroup,
   callback = function()
-    -- Close floating terminal window if open
     if api.nvim_win_is_valid(state.floating.win) then
-      api.nvim_win_close(state.floating.win, true)
+      pcall(api.nvim_win_close, state.floating.win, true)
       state.floating.win = -1
     end
 
-    -- Force delete terminal buffer if it exists
     if api.nvim_buf_is_valid(state.floating.buf) then
       vim.bo[state.floating.buf].bufhidden = "wipe"
       pcall(api.nvim_buf_delete, state.floating.buf, { force = true })

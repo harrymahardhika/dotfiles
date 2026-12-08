@@ -35,9 +35,7 @@ map("n", "<leader>bo", function()
   end
 end, { desc = "Close all other buffers except terminals", silent = true })
 
--- Yank and paste with system clipboard
-map({ "n", "v" }, "y", '"+y', opts)
-map({ "n", "v" }, "p", '"+p', opts)
+-- Clipboard: use system clipboard via `vim.opt.clipboard = "unnamedplus"` (settings.lua)
 
 -- Commenting
 -- map("n", "<leader>/", "gc", { desc = "Toggle comment" })

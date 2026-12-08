@@ -16,8 +16,6 @@ return {
       { "nvim-telescope/telescope-fzf-native.nvim", build = "make" },
     },
     config = function()
-      require("telescope").load_extension("fzf")
-
       require("telescope").setup({
         defaults = {
           layout_strategy = "bottom_pane",
@@ -38,6 +36,8 @@ return {
           buffers = { sort_mru = true, ignore_current_buffer = true },
         },
       })
+
+      require("telescope").load_extension("fzf")
     end,
     -- With lazy loading enabled globally, mappings must live on the spec so
     -- pressing one loads Telescope before invoking the picker.

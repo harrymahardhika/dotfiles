@@ -9,7 +9,9 @@
 }
 
 #waybar {
-  background: alpha(@surface0, 0.9);
+  /* background: @base; */
+  /* background: alpha(@surface0, 0.9); */
+  background: transparent;
   color: @text;
 }
 
@@ -20,6 +22,7 @@
 #custom-cpu_temp,
 #custom-keyd_mods,
 #custom-power_scheme,
+#custom-vpn,
 #memory,
 #mode,
 #network,
@@ -28,8 +31,9 @@
 #window,
 #workspaces {
   padding: 0.1rem 0.6rem;
-  margin: 0;
-  border-radius: 0;
+  margin: 0.15rem;
+  background: alpha(@surface0, 0.9);
+  border-radius: 0.2rem;
 }
 
 /* Color-coded modules */
@@ -43,6 +47,10 @@
 
 #network {
   color: @green;
+}
+
+#custom-vpn {
+  color: @teal;
 }
 
 #pulseaudio {
@@ -114,12 +122,30 @@
 
 #custom-keyd_mods.idle {
   padding: 0;
+  margin: 0;
+  background: transparent;
+}
+
+#clock.time {
+  margin-right: 0;
+  border-radius: 0.2rem 0 0 0.2rem;
+}
+
+#clock.date {
+  margin-left: 0;
+  border-radius: 0 0.2rem 0.2rem 0;
+  /* border-radius: 0.2rem; */
+}
+
+#workspaces {
+  padding-left: 0.4rem;
+  border-radius: 0.2rem;
 }
 
 #workspaces button {
   color: @text;
   border: none;
-  padding: 0.1rem 0.4rem;
+  padding: 0.1rem 0.2rem;
 }
 
 #workspaces button.focused,
@@ -131,4 +157,21 @@
   border: none;
   background: transparent;
   box-shadow: none;
+}
+
+#window {
+  margin-left: 0;
+  border-radius: 0 0.2rem 0.2rem 0;
+  color: @text;
+}
+
+#cpu {
+  border-radius: 0.2rem 0 0 0.2rem;
+  margin-right: 0;
+}
+
+#custom-cpu_temp {
+  border-radius: 0 0.2rem 0.2rem 0;
+  margin-left: 0;
+  padding-left: 0;
 }

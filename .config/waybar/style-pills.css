@@ -22,6 +22,7 @@
 #custom-cpu_temp,
 #custom-keyd_mods,
 #custom-power_scheme,
+#custom-vpn,
 #memory,
 #mode,
 #network,
@@ -46,6 +47,10 @@
 
 #network {
   color: @green;
+}
+
+#custom-vpn {
+  color: @teal;
 }
 
 #pulseaudio {

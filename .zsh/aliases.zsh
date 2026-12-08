@@ -58,6 +58,10 @@ alias theme-switch="$HOME/scripts/theme-switch.sh"
 alias theme-pick="$HOME/scripts/theme-pick.sh"
 alias waybar-style="$HOME/scripts/waybar-style.sh"
 
+# VPN (UII, strongSwan); RTMIN+9 refreshes waybar's custom/vpn
+alias vpn-uii-up='sudo systemctl start strongswan && sudo swanctl --load-all && sudo swanctl --initiate --child uii && pkill -RTMIN+9 waybar'
+alias vpn-uii-down='sudo swanctl --terminate --ike uii; sudo systemctl stop strongswan && pkill -RTMIN+9 waybar'
+
 # Git
 alias gs='git status'
 alias gd='git diff'

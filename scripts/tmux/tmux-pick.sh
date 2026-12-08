@@ -29,7 +29,7 @@ list() {
           if (sess[i] != sess[i-1]) print "S", sess[i], "", B sess[i] R
           last = (sess[i+1] != sess[i])
           cur = (sess[i] == cs && idx[i] + 0 == cw + 0)
-          print "W", sess[i], idx[i], D (last ? "└─ " : "├─ ") R (cur ? "▶ " : "  ") D sess[i] ": " R name[i]
+          print "W", sess[i], idx[i], D (last ? "└─ " : "├─ ") R (cur ? "▶ " : "  ") D sess[i] ":" idx[i] " " R name[i]
         }
       }' || true
 }

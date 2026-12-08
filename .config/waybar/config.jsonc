@@ -7,6 +7,7 @@
     "backlight",
     "pulseaudio",
     "network",
+    "custom/vpn",
     "hyprland/submap",
     "custom/keyd_mods"
   ],
@@ -118,6 +119,13 @@
     "interval": 30,
     "signal": 8,
     "on-click": "~/scripts/power-pick.sh"
+  },
+  "custom/vpn": {
+    "exec": "~/.config/waybar/scripts/vpn-status.sh",
+    "return-type": "json",
+    "tooltip": true,
+    "interval": 5,
+    "signal": 9
   },
   "network": {
     "format-wifi": "󰖩 {essid}",
