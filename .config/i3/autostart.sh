@@ -8,8 +8,9 @@ run() {
   "$@" &
 }
 
-# Freedesktop autostart entries
-run dex --autostart --environment i3
+# Freedesktop autostart entries: disabled while debugging dead keyboard input
+# on Ubuntu (dex may start a system input method).
+# run dex --autostart --environment i3
 
 # Lock the screen on suspend/lid close
 if command -v xss-lock >/dev/null 2>&1 && command -v i3lock >/dev/null 2>&1; then
