@@ -79,6 +79,9 @@ hl.config({
 	scrolling = {
 		column_width = 0.75,
 		explicit_column_widths = "0.25, 0.5, 0.75, 1.0",
+		-- Only affects layout "focus" messages; focus_column() relies on
+		-- focus staying put at the first/last column.
+		wrap_focus = false,
 	},
 })
 
@@ -160,6 +163,20 @@ hl.on("hyprland.start", function()
 	hl.exec_cmd("$HOME/.config/hypr/set-wallpaper.sh")
 end)
 
+-- === WAYBAR MAXIMIZED INDICATOR ===
+for _, event in ipairs({
+	"window.fullscreen",
+	"window.active",
+	"window.close",
+	"workspace.active",
+	"workspace.special_active",
+	"monitor.focused",
+}) do
+	hl.on(event, function()
+		hl.exec_cmd("pkill -RTMIN+10 -x waybar")
+	end)
+end
+
 -- === ENVIRONMENT ===
 hl.env("XCURSOR_SIZE", "20")
 hl.env("HYPRCURSOR_SIZE", "20")
@@ -205,14 +222,32 @@ hl.bind(kb(mainMod, "I"), hl.dsp.exec_cmd("$HOME/scripts/power-pick.sh"))
 hl.bind(kb(modShift, "ESCAPE"), hl.dsp.exec_cmd(terminal .. " -e btop"))
 
 -- === MOVE FOCUS ===
-hl.bind(kb(mainMod, "left"), hl.dsp.focus({ direction = "left" }))
-hl.bind(kb(mainMod, "right"), hl.dsp.focus({ direction = "right" }))
+-- Hyprland 0.57 searches from the whole monitor, not the window, when the
+-- focused window is maximized/fullscreen. A column narrowed after maximizing
+-- keeps that flag, so directional focus misses the visible neighbor. Step by
+-- column in that case, and fall back at the end of the tape to cross monitors.
+local function focus_column(direction)
+	return function()
+		local win = hl.get_active_window()
+		if win and win.fullscreen ~= 0 and not win.floating then
+			hl.dispatch(hl.dsp.layout("focus " .. direction:sub(1, 1)))
+			local now = hl.get_active_window()
+			if now and now.address ~= win.address then
+				return
+			end
+		end
+		hl.dispatch(hl.dsp.focus({ direction = direction }))
+	end
+end
+
+hl.bind(kb(mainMod, "left"), focus_column("left"))
+hl.bind(kb(mainMod, "right"), focus_column("right"))
 hl.bind(kb(mainMod, "up"), hl.dsp.focus({ direction = "up" }))
 hl.bind(kb(mainMod, "down"), hl.dsp.focus({ direction = "down" }))
-hl.bind(kb(mainMod, "H"), hl.dsp.focus({ direction = "left" }))
+hl.bind(kb(mainMod, "H"), focus_column("left"))
 hl.bind(kb(mainMod, "J"), hl.dsp.focus({ direction = "down" }))
 hl.bind(kb(mainMod, "K"), hl.dsp.focus({ direction = "up" }))
-hl.bind(kb(mainMod, "L"), hl.dsp.focus({ direction = "right" }))
+hl.bind(kb(mainMod, "L"), focus_column("right"))
 
 -- === MOVE WINDOWS ===
 hl.bind(kb(modShift, "H"), hl.dsp.window.move({ direction = "left" }))
