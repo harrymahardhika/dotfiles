@@ -19,6 +19,7 @@
 #cpu,
 #custom-cpu_temp,
 #custom-keyd_mods,
+#custom-maximized,
 #custom-power_scheme,
 #custom-vpn,
 #memory,
@@ -109,6 +110,11 @@
 
 #submap {
   color: @red;
+  font-weight: bold;
+}
+
+#custom-maximized {
+  color: @yellow;
   font-weight: bold;
 }
 

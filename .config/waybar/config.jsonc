@@ -9,6 +9,7 @@
     "network",
     "custom/vpn",
     "hyprland/submap",
+    "custom/maximized",
     "custom/keyd_mods"
   ],
   "modules-center": ["hyprland/workspaces"],
@@ -111,6 +112,13 @@
     "exec": "~/.config/waybar/scripts/keyd-mods.sh",
     "return-type": "json",
     "tooltip": true
+  },
+  "custom/maximized": {
+    "exec": "~/.config/waybar/scripts/maximized.sh",
+    "return-type": "json",
+    "tooltip": true,
+    "interval": "once",
+    "signal": 10
   },
   "custom/power_scheme": {
     "exec": "~/.config/waybar/scripts/power-scheme.sh",
