@@ -46,6 +46,10 @@ Multi-theme, **mocha** is the default (see Theme Switching below). FZF colors in
 - tmux: catppuccin/tmux only ships catppuccin flavors, so non-mocha themes inject a `# THEME-SWITCH @thm_* OVERRIDES` block at the end of `.tmux.conf` (after the tpm `run`). The plugin uses `set -ogq`, so leftovers are unset before re-sourcing.
 - Payload names are short (`mocha`, `kanagawa`, `tokyonight`, `rosepine`, `gruvbox`) — not `catppuccin-mocha`.
 
+## UII VPN
+
+`vpn-uii-up` / `vpn-uii-down`. Never copy `/etc/swanctl/conf.d/uii.conf` or credentials into this repo. Notes: [scripts/uii-vpn/README.md](scripts/uii-vpn/README.md).
+
 ## Tmux
 
 Prefix is `Ctrl+A` (not `Ctrl+B`). TPM plugins: clone `tmux-plugins/tpm` to `~/.tmux/plugins/tpm`, then `prefix+I` to install.

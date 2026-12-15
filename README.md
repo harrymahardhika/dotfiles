@@ -159,6 +159,11 @@ Launch web applications as desktop apps via `scripts/webapps/`:
 - `battery_limit.sh` - Battery charge limiting
 - `waybar-cleanup.sh` - Clean up waybar processes
 
+## UII VPN
+
+Connect with `vpn-uii-up`, disconnect with `vpn-uii-down`. See
+[scripts/uii-vpn/README.md](scripts/uii-vpn/README.md).
+
 ## Technology Stack
 
 **Languages**: PHP (8.3-8.4), Node.js, Python, Go, Rust **Shells**: ZSH
