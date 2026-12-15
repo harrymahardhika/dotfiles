@@ -21,3 +21,5 @@ $RECYCLE.BIN/
 # Logs / temp
 *.log
 *.tmp
+
+**/.claude/settings.local.json
