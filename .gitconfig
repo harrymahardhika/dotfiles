@@ -8,7 +8,6 @@
   editor = /usr/local/bin/nvim
   excludesfile = ~/.gitignore_global
   fsync = none
-  preloadindex = true             # preload index for faster status
   whitespace = error              # treat incorrect whitespace as errors
 
 [init]

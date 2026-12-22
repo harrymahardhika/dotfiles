@@ -8,7 +8,7 @@ Configs for software not currently installed (wezterm, sway, i3, polybar, wofi) 
 
 ## ZSH Loading Order
 
-1. Oh-My-Zsh (git plugin only; **no theme**)
+1. `compinit` (completion system; replaces Oh-My-Zsh's `lib/completion.zsh`, must run before Antidote plugins that call `compdef`)
 2. Antidote plugins from `.zsh_plugins.txt` (syntax-highlighting **excluded** here)
 3. `~/.zsh/*.zsh` modules (alphabetical: aliases, config, exports, functions, history, prompt)
 4. Syntax-highlighting sourced from `.cache/antidote/...` directly

@@ -1,16 +1,9 @@
 # Set default user for prompt shortening
 export DEFAULT_USER="harry"
 
-# oh-my-zsh configuration
-export ZSH="$HOME/.oh-my-zsh"
-ZSH_THEME=""
-zstyle ':omz:update' mode disabled
-plugins=(git)
-# OMZ's lib/completion.zsh runs the one-and-only compinit here. It defines
-# compdef before directories.zsh/plugins need it and keeps the compdump fresh.
-# Do NOT stub or defer this — plugins call compdef at load time (learned the
-# hard way: a no-op stub breaks every OMZ completion registration).
-source $ZSH/oh-my-zsh.sh
+# Initialize completion (was previously handled by Oh-My-Zsh's lib/completion.zsh).
+# Must run before Antidote plugins that call compdef at load time.
+autoload -Uz compinit && compinit
 
 # Load Antidote and plugins
 if [[ -r "$HOME/.antidote/antidote.zsh" ]]; then
@@ -19,8 +12,6 @@ if [[ -r "$HOME/.antidote/antidote.zsh" ]]; then
 else
   print -u2 "antidote: missing $HOME/.antidote/antidote.zsh; run scripts/antidote-bootstrap.sh"
 fi
-
-# (compinit already ran inside oh-my-zsh above — no second run needed)
 
 # Load custom configuration (before syntax highlighting per AGENTS.md order)
 for config_file in ~/.zsh/*.zsh; do
