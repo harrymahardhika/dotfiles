@@ -16,6 +16,13 @@ fi
 # Starship prompt (replaces custom .zsh/prompt.zsh)
 eval "$(starship init zsh)"
 
+# Blank line between prompts, but not above the first one or after clear/reset
+_prompt_gap() { [[ -n $_prompt_drawn ]] && print; _prompt_drawn=1 }
+_prompt_gap_reset() { [[ $1 == (clear|reset) ]] && unset _prompt_drawn }
+autoload -Uz add-zsh-hook
+add-zsh-hook precmd _prompt_gap
+add-zsh-hook preexec _prompt_gap_reset
+
 # Load custom configuration (before syntax highlighting per AGENTS.md order)
 for config_file in ~/.zsh/*.zsh; do
   source "$config_file"

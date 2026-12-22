@@ -342,7 +342,6 @@ apply_yazi() {
 apply_zsh() {
   local theme="$1"
   apply_palette_inline "$HOME/.zsh/config.zsh" "$theme"
-  apply_palette_inline "$HOME/.zsh/prompt.zsh" "$theme"
 }
 
 apply_tmux_pick() {
@@ -624,16 +623,6 @@ fixup_inline_semantics() {
       [ -n "$sec" ] || return 0
       sed -i -E "s/(info:|prompt:)#[0-9a-fA-F]+/\1#${sec}/g" "$file"
       ;;
-    */.zsh/prompt.zsh)
-      accent="$(grep -m1 '^border_accent=' "$pal" | cut -d= -f2 | awk '{print $1}')"
-      sec="$(grep -m1 '^accent_secondary=' "$pal" | cut -d= -f2 | awk '{print $1}')"
-      if [ -n "$accent" ]; then
-        sed -i -E "s/(local (behind_color|path_color)=\"%F\{)#[0-9a-fA-F]+/\1#${accent}/" "$file"
-      fi
-      if [ -n "$sec" ]; then
-        sed -i -E "s/(local arrow_color=\"%F\{)#[0-9a-fA-F]+/\1#${sec}/" "$file"
-      fi
-      ;;
     */.gitmux.conf)
       sec="$(grep -m1 '^accent_secondary=' "$pal" | cut -d= -f2 | awk '{print $1}')"
       [ -n "$sec" ] || return 0
@@ -858,7 +847,6 @@ sync_masters() {
     "$HOME/.config/wlogout/style.css" \
     "$HOME/.config/yazi/theme.toml" \
     "$HOME/.zsh/config.zsh" \
-    "$HOME/.zsh/prompt.zsh" \
     "$DOTFILES/scripts/tmux/tmux-pick.sh" \
     "$HOME/.gitmux.conf" \
     "$HOME/.claude/statusline-command.sh"

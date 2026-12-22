@@ -1,35 +1,166 @@
 # Ship it! (starship config)
 # https://starship.rs/
+#
+# Single line: context and input together.
+# Icons are written as \u escapes so editors can't mangle them.
+# Every module ends with one space; keep it that way for even spacing.
 
-add_newline = false
+"$schema" = 'https://starship.rs/config-schema.json'
 
-# Disable OS and user modules we don't need
-[os]
-disabled = true
+# Top-level keys must stay above the first [table].
+add_newline = false # blank line between prompts is handled in .zshrc
+palette = 'kanagawa'
 
-[username]
-show_always = false
-
-# Minimal prompt format: hostname directory git branch git status character
-# Each module's format below has no extra leading/trailing spaces
-format = "$hostname $directory $git_branch $git_status $character"
+format = """
+$hostname\
+$directory\
+$git_branch\
+$git_state\
+$git_status\
+$php\
+$nodejs\
+$golang\
+$docker_context\
+$jobs\
+$cmd_duration\
+$character"""
 
 [hostname]
-format = "$hostname"
-style = "fg:#e6c384"
+ssh_only = true
+ssh_symbol = "\uf489 "
+format = "[$ssh_symbol$hostname]($style) "
+style = "bold yellow"
 
 [directory]
-format = "$path"
-style = "fg:#938056"
+format = "[$path]($style)[$read_only]($read_only_style) "
+style = "bold blue"
+read_only = " \uf023"
+read_only_style = "red"
+truncation_length = 3
+truncation_symbol = "\u2026/"
 
 [git_branch]
-format = "$symbol$branch"
-style = "fg:#8992b2"
+symbol = "\ue0a0 "
+format = "[$symbol$branch]($style) "
+style = "bold mauve"
+
+[git_state]
+format = "[$state( $progress_current/$progress_total)]($style) "
+style = "bold peach"
 
 [git_status]
-format = "$all_status$ahead_behind"
-style = "fg:#e46876"
+format = "([$all_status$ahead_behind]($style) )"
+style = "red"
+conflicted = "=${count} "
+stashed = "\uf01c ${count} "
+deleted = "\u2718${count} "
+renamed = "\u00bb${count} "
+modified = "!${count} "
+staged = "+${count} "
+untracked = "?${count} "
+ahead = "\u21e1${count}"
+behind = "\u21e3${count}"
+diverged = "\u21e1${ahead_count}\u21e3${behind_count}"
+
+[php]
+symbol = "\ue73d "
+format = "[$symbol($version)]($style) "
+version_format = "${major}.${minor}"
+style = "lavender"
+
+[nodejs]
+symbol = "\ue718 "
+format = "[$symbol($version)]($style) "
+version_format = "${major}"
+style = "green"
+
+[golang]
+symbol = "\ue627 "
+format = "[$symbol($version)]($style) "
+version_format = "${major}.${minor}"
+style = "teal"
+
+[docker_context]
+symbol = "\uf308 "
+format = "[$symbol$context]($style) "
+style = "sapphire"
+
+[jobs]
+symbol = "\uf013 "
+format = "[$symbol$number]($style) "
+style = "teal"
+
+[cmd_duration]
+min_time = 2000
+format = "[\uf252 $duration]($style) "
+style = "overlay1"
 
 [character]
-success_symbol = "❯"
-error_symbol = "❯"
+success_symbol = "[\u276f](bold green)"
+error_symbol = "[\u276f](bold red)"
+vimcmd_symbol = "[\u276e](bold mauve)"
+
+[palettes.catppuccin_mocha]
+blue = '#89b4fa'
+mauve = '#cba6f7'
+red = '#f38ba8'
+peach = '#fab387'
+yellow = '#f9e2af'
+green = '#a6e3a1'
+teal = '#94e2d5'
+sapphire = '#74c7ec'
+lavender = '#b4befe'
+text = '#cdd6f4'
+overlay1 = '#7f849c'
+
+[palettes.kanagawa]
+blue = '#7e9cd8'
+mauve = '#957fb8'
+red = '#e46876'
+peach = '#ffa066'
+yellow = '#e6c384'
+green = '#98bb6c'
+teal = '#7aa89f'
+sapphire = '#6a9589'
+lavender = '#8992b2'
+text = '#dcd7ba'
+overlay1 = '#727169'
+
+[palettes.tokyonight]
+blue = '#7aa2f7'
+mauve = '#9d7cd8'
+red = '#f7768e'
+peach = '#ff9e64'
+yellow = '#e0af68'
+green = '#9ece6a'
+teal = '#73daca'
+sapphire = '#7aa2f7'
+lavender = '#89ddff'
+text = '#c0caf5'
+overlay1 = '#565f89'
+
+[palettes.rosepine]
+blue = '#31748f'
+mauve = '#c4a7e7'
+red = '#eb6f92'
+peach = '#f6c177'
+yellow = '#f6c177'
+green = '#9ccfd8'
+teal = '#9ccfd8'
+sapphire = '#31748f'
+lavender = '#c4a7e7'
+text = '#e0def4'
+overlay1 = '#6e6a86'
+
+[palettes.gruvbox]
+blue = '#83a598'
+mauve = '#d3869b'
+red = '#fb4934'
+peach = '#fe8019'
+yellow = '#fabd2f'
+green = '#b8bb26'
+teal = '#8ec07c'
+sapphire = '#458588'
+lavender = '#d3869b'
+text = '#fbf1c7'
+overlay1 = '#a89984'
