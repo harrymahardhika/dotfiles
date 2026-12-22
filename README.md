@@ -255,20 +255,23 @@ git clone https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm
 
 ## Dependencies
 
-Core tools required:
+Full package lists are committed as manifests:
+
+- `packages.arch` — explicitly installed native Arch packages (`pacman -Qqen`)
+- `packages.arch-aur` — explicitly installed AUR packages (`pacman -Qqem`)
+- `packages.ubuntu` — generated on Ubuntu/Debian with `apt-mark showmanual | sort > packages.ubuntu`
+
+Install everything with:
 
 ```bash
-# Arch Linux
-yay -S zsh tmux neovim kitty alacritty \
-  hyprland sway i3-wm waybar-git rofi wofi \
-  starship zoxide fzf bat ripgrep fd \
-  lazygit yazi btop php composer \
-  nodejs npm pnpm
+./scripts/install-packages.sh
+```
 
-# Ubuntu/Debian
-apt install zsh tmux neovim kitty \
-  i3 rofi fzf ripgrep fd-find \
-  php composer nodejs npm
+Refresh the manifests after installing/removing packages:
+
+```bash
+pacman -Qqen | sort > packages.arch
+pacman -Qqem | sort > packages.arch-aur
 ```
 
 ## License
