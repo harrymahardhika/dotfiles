@@ -1,30 +1,10 @@
 "$schema" = 'https://starship.rs/config-schema.json'
 
 format = """
-[](surface0)\
-$os\
-$username\
-[](bg:blue fg:surface0)\
+$hostname\
 $directory\
-[](bg:yellow fg:blue)\
 $git_branch\
 $git_status\
-[](fg:yellow bg:green)\
-$c\
-$rust\
-$golang\
-$php\
-$java\
-$kotlin\
-$haskell\
-$python\
-[](fg:green bg:sapphire)\
-$conda\
-$nodejs\
-[](fg:sapphire bg:lavender)\
-[ ](fg:lavender)\
-$cmd_duration\
-$line_break\
 $character"""
 
 palette = 'kanagawa'
@@ -60,8 +40,14 @@ style_user = "bg:surface0 fg:text"
 style_root = "bg:surface0 fg:text"
 format = '[ $user ]($style)'
 
+[hostname]
+ssh_only = false
+disabled = false
+format = "[ $hostname ]($style)"
+style = "fg:#e6c384"
+
 [directory]
-style = "bg:blue fg:crust"
+style = "fg:#938056"
 format = "[ $path ]($style)"
 truncation_length = 3
 # truncation_symbol = "…/"
@@ -76,13 +62,13 @@ truncation_length = 3
 # "~" = "󰋜 "
 
 [git_branch]
-symbol = ""
-style = "bg:yellow"
-format = '[[ $symbol $branch ](fg:crust bg:yellow)]($style)'
+symbol = " "
+style = "fg:#8992b2"
+format = "[$symbol$branch]($style) "
 
 [git_status]
-style = "bg:yellow"
-format = '[[($all_status$ahead_behind )](fg:crust bg:yellow)]($style)'
+style = "fg:#e46876"
+format = '[$all_status$ahead_behind]($style) '
 
 [nodejs]
 symbol = ""

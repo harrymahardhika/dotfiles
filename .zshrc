@@ -13,6 +13,9 @@ else
   print -u2 "antidote: missing $HOME/.antidote/antidote.zsh; run scripts/antidote-bootstrap.sh"
 fi
 
+# Starship prompt (replaces custom .zsh/prompt.zsh)
+eval "$(starship init zsh)"
+
 # Load custom configuration (before syntax highlighting per AGENTS.md order)
 for config_file in ~/.zsh/*.zsh; do
   source "$config_file"
