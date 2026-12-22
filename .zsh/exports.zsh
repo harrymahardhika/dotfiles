@@ -2,6 +2,7 @@
 export EDITOR="nvim"
 export VISUAL="nvim"
 export PAGER="less"
+export LESS="-R"
 export XDG_CONFIG_HOME="$HOME/.config"
 
 # Language/Locale — LANG only; leave LC_ALL unset (it overrides every other

@@ -11,7 +11,7 @@ Configs for software not currently installed (wezterm, sway, i3, polybar, wofi) 
 1. `compinit` (completion system; replaces Oh-My-Zsh's `lib/completion.zsh`, must run before Antidote plugins that call `compdef`)
 2. Antidote plugins from `.zsh_plugins.txt` (syntax-highlighting **excluded** here)
 3. `eval "$(starship init zsh)"` — starship prompt (replaces custom `.zsh/prompt.zsh`)
-4. `~/.zsh/*.zsh` modules (alphabetical: aliases, config, exports, functions, history)
+4. `~/.zsh/*.zsh` modules (alphabetical: aliases, completion, config, exports, functions, history)
 5. Syntax-highlighting sourced from `.cache/antidote/...` directly
 6. FZF key bindings (last — keeps `Ctrl+R` bound)
 
