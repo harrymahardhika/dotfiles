@@ -1,5 +1,5 @@
 {
-  "lastChangelogVersion": "0.84.2",
+  "lastChangelogVersion": "1.10.0",
   "defaultProvider": "openrouter",
   "defaultModel": "openrouter/free",
   "defaultThinkingLevel": "medium",

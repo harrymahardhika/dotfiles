@@ -16,6 +16,7 @@ image/gif=org.gnome.eog.desktop
 x-scheme-handler/discord=discord.desktop
 x-scheme-handler/antigravity=antigravity.desktop
 x-scheme-handler/claude-cli=claude-code-url-handler.desktop
+x-scheme-handler/web+msteams=teams-for-linux.desktop
 
 [Added Associations]
 text/html=zen.desktop;
@@ -32,3 +33,4 @@ application/pdf=org.gnome.Evince.desktop;
 image/png=org.gnome.eog.desktop;
 image/jpeg=org.gnome.eog.desktop;
 image/gif=org.gnome.eog.desktop;
+x-scheme-handler/web+msteams=teams-for-linux.desktop;
