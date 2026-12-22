@@ -12,7 +12,7 @@ show_always = false
 
 # Minimal prompt format: hostname directory git branch git status character
 # Each module's format below has no extra leading/trailing spaces
-format = "$hostname$directory$git_branch$git_status$character"
+format = "$hostname $directory $git_branch $git_status $character"
 
 [hostname]
 format = "$hostname"
