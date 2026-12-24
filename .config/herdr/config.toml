@@ -13,7 +13,7 @@ enabled = false
 delivery = "system"
 
 [theme]
-name = "kanagawa"
+name = "catppuccin"
 auto_switch = false
 
 [ui]

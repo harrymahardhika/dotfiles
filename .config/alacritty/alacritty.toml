@@ -38,5 +38,5 @@ style = "Medium"
 
 [general]
 live_config_reload = true
-import = ["~/.config/alacritty/kanagawa.toml"]
+import = ["~/.config/alacritty/mocha.toml"]
 

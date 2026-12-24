@@ -1,41 +1,54 @@
 local use = require("plugin-util").use
 
-return use("kanagawa", "rebelot/kanagawa.nvim", {
+return use("catppuccin", "catppuccin/nvim", {
   pack = "start",
   priority = 1000,
   config = function()
-    require("kanagawa").setup({
-      transparent = true,
-      commentStyle = { italic = false },
-      keywordStyle = { italic = false },
-      statementStyle = { italic = false },
-      functionStyle = { italic = false },
-      overrides = function(colors)
-        return {
-          MiniIndentscopeSymbol = { fg = colors.theme.ui.bg_p2 },
-          StatusLine = { bg = "none" },
-          StatusLineNC = { bg = "none" },
-          WinBar = { bg = "none" },
-          WinBarNC = { bg = "none" },
-          SignColumn = { bg = "none" },
-          LineNr = { bg = "none" },
-          CursorLineNr = { bg = "none" },
-          NormalNC = { bg = "none" },
-          FloatBorder = { fg = "#938056", bg = "none" },
-          FloatTitle = { bg = "none" },
-          Pmenu = { fg = "#DCD7BA", bg = "#2A2A37" },
-          PmenuSel = { fg = "#16161D", bg = "#938056" },
-          PmenuKind = { fg = "#C8C093", bg = "#2A2A37" },
-          PmenuKindSel = { fg = "#16161D", bg = "#938056" },
-          PmenuExtra = { fg = "#C8C093", bg = "#2A2A37" },
-          PmenuExtraSel = { fg = "#16161D", bg = "#938056" },
-          PmenuSbar = { bg = "#2A2A37" },
-          PmenuThumb = { bg = "#54546D" },
-          PmenuBorder = { fg = "#938056", bg = "none" },
-        }
-      end,
+    require("catppuccin").setup({
+      auto_integrations = false,
+      flavour = "mocha",
+      transparent_background = true,
+      float = {
+        transparent = true,
+        solid = false,
+      },
+      no_italic = true,
+      highlight_overrides = {
+        all = function(colors)
+          return {
+            StatusLine = { bg = colors.none },
+            StatusLineNC = { bg = colors.none },
+            WinBar = { bg = colors.none },
+            WinBarNC = { bg = colors.none },
+            SignColumn = { bg = colors.none },
+            LineNr = { bg = colors.none },
+            CursorLineNr = { bg = colors.none },
+            NormalNC = { bg = colors.none },
+            Pmenu = { fg = colors.text, bg = colors.surface0 },
+            PmenuSel = { fg = colors.base, bg = colors.blue },
+            PmenuKind = { fg = colors.subtext0, bg = colors.surface0 },
+            PmenuKindSel = { fg = colors.base, bg = colors.blue },
+            PmenuExtra = { fg = colors.subtext0, bg = colors.surface0 },
+            PmenuExtraSel = { fg = colors.base, bg = colors.blue },
+            PmenuSbar = { bg = colors.surface0 },
+            PmenuThumb = { bg = colors.overlay0 },
+            PmenuBorder = { fg = colors.blue, bg = colors.none },
+          }
+        end,
+      },
+      integrations = {
+        cmp = true,
+        copilot_vim = true,
+        gitsigns = true,
+        grug_far = true,
+        mini = {
+          enabled = true,
+          indentscope_color = "surface0",
+        },
+        which_key = true,
+      },
     })
 
-    vim.cmd.colorscheme("kanagawa")
+    vim.cmd.colorscheme("catppuccin")
   end,
 })

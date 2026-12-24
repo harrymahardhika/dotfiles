@@ -341,7 +341,7 @@ apply_yazi() {
 
 apply_zsh() {
   local theme="$1"
-  apply_palette_inline "$HOME/.zsh/config.zsh" "$theme"
+  apply_palette_inline "$HOME/.zsh/theme-colors.zsh" "$theme"
 }
 
 apply_tmux_pick() {
@@ -406,7 +406,7 @@ refresh_tmux_env() {
     return
   fi
   local opts
-  opts="$(awk '/^export FZF_DEFAULT_OPTS=/{sub(/^export FZF_DEFAULT_OPTS="/,""); sub(/"?[[:space:]]*\\?$/,""); print; in_opts=1; next} in_opts{sub(/"$/,""); sub(/\\$/,""); print; if($0 ~ /^[[:space:]]*$/){exit}}' "$HOME/.zsh/config.zsh" 2>/dev/null | tr '\n' ' ')"
+  opts="$(awk '/^export FZF_DEFAULT_OPTS=/{sub(/^export FZF_DEFAULT_OPTS="/,""); sub(/"?[[:space:]]*\\?$/,""); print; in_opts=1; next} in_opts{sub(/"$/,""); sub(/\\$/,""); print; if($0 ~ /^[[:space:]]*$/){exit}}' "$HOME/.zsh/theme-colors.zsh" 2>/dev/null | tr '\n' ' ')"
   if [ -n "$opts" ]; then
     tmux setenv -g FZF_DEFAULT_OPTS "$opts"
   else
@@ -615,7 +615,7 @@ fixup_inline_semantics() {
   [ -f "$pal" ] || return 0
   local sel accent sec
   case "$master" in
-    */.zsh/config.zsh|*/scripts/tmux/tmux-pick.sh)
+    */.zsh/theme-colors.zsh|*/scripts/tmux/tmux-pick.sh)
       sel="$(grep -m1 '^selection_bg=' "$pal" | cut -d= -f2 | awk '{print $1}')"
       [ -n "$sel" ] || return 0
       sed -i -E "s/(bg\+:)#[0-9a-fA-F]+/\1#${sel}/g; s/(--color=border:)#[0-9a-fA-F]+/\1#${sel}/g" "$file"
@@ -846,7 +846,6 @@ sync_masters() {
     "$HOME/.config/wofi/style.css" \
     "$HOME/.config/wlogout/style.css" \
     "$HOME/.config/yazi/theme.toml" \
-    "$HOME/.zsh/config.zsh" \
     "$DOTFILES/scripts/tmux/tmux-pick.sh" \
     "$HOME/.gitmux.conf" \
     "$HOME/.claude/statusline-command.sh"

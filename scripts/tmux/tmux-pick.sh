@@ -49,10 +49,10 @@ if [ -z "${TMUX:-}" ]; then
 
   sel=$(echo "$sessions" | fzf \
     --prompt='❯ ' --reverse \
-    --color=bg+:#2a2a37,bg:#1f1f28,spinner:#dcd7ba,hl:#e46876 \
-    --color=fg:#dcd7ba,header:#e46876,info:#7aa89f,pointer:#dcd7ba \
-    --color=marker:#8992b2,fg+:#dcd7ba,prompt:#7aa89f,hl+:#e46876 \
-    --color=selected-bg:#2a2a37 --color=border:#2a2a37,label:#dcd7ba \
+    --color=bg+:#313244,bg:#1e1e2e,spinner:#f5e0dc,hl:#f38ba8 \
+    --color=fg:#cdd6f4,header:#f38ba8,info:#cba6f7,pointer:#f5e0dc \
+    --color=marker:#b4befe,fg+:#cdd6f4,prompt:#cba6f7,hl+:#f38ba8 \
+    --color=selected-bg:#45475a --color=border:#313244,label:#cdd6f4 \
     || true)
 
   [ -z "${sel:-}" ] && exit 0
@@ -68,10 +68,10 @@ sel=$(
   --prompt='❯ ' --reverse \
   --bind='ctrl-r:execute-silent(if [ "{1}" = W ]; then tmux command-prompt -p "Rename window:" "rename-window -t {2}:{3} %1"; fi)+reload:'"$SELF list" \
   --bind='ctrl-k:execute-silent(if [ "{1}" = W ]; then tmux kill-window -t {2}:{3}; fi)+reload:'"$SELF list" \
-  --color=bg+:#2a2a37,bg:#1f1f28,spinner:#dcd7ba,hl:#e46876 \
-  --color=fg:#dcd7ba,header:#e46876,info:#7aa89f,pointer:#dcd7ba \
-  --color=marker:#8992b2,fg+:#dcd7ba,prompt:#7aa89f,hl+:#e46876 \
-  --color=selected-bg:#2a2a37 --color=border:#2a2a37,label:#dcd7ba \
+  --color=bg+:#313244,bg:#1e1e2e,spinner:#f5e0dc,hl:#f38ba8 \
+  --color=fg:#cdd6f4,header:#f38ba8,info:#cba6f7,pointer:#f5e0dc \
+  --color=marker:#b4befe,fg+:#cdd6f4,prompt:#cba6f7,hl+:#f38ba8 \
+  --color=selected-bg:#45475a --color=border:#313244,label:#cdd6f4 \
   || true
 )
 

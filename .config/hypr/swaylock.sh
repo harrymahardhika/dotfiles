@@ -14,11 +14,11 @@
 # lists (see apply_hyprlock/apply_hyprlock_inline for the pattern).
 
 # ----- Catppuccin Mocha Palette -----
-color_base="1f1f28"
-color_text="dcd7ba"
-color_accent="7e9cd8"   # Blue
-color_check="98bb6c"    # Green
-color_fail="e46876"     # Red
+color_base="1e1e2e"
+color_text="cdd6f4"
+color_accent="89b4fa"   # Blue
+color_check="a6e3a1"    # Green
+color_fail="f38ba8"     # Red
 
 THEME_STATE="$HOME/.cache/theme-current"
 THEME="mocha"
