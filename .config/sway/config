@@ -38,21 +38,21 @@ set $file_manager nautilus
 ### --- Autostart applications ---
 # Systemd services handle: waybar, swayidle, cliphist, dunst, udiskie, battery-warning
 # Enable them with: systemctl --user enable waybar swayidle cliphist dunst udiskie battery-warning.timer
-# Note: awww-daemon is started by sway config below (not enabled in systemd)
+# Note: the wallpaper daemon is started by set-wallpaper.sh
 
 # Session environment - import variables to systemd
 exec systemctl --user import-environment XDG_SESSION_TYPE XDG_CURRENT_DESKTOP WAYLAND_DISPLAY SWAYSOCK
 exec $HOME/scripts/set-gtk-dark-mode.sh
 exec systemctl --user restart xdg-desktop-portal-gtk.service xdg-desktop-portal.service
 
-# Start awww-daemon after environment is ready
-exec systemctl --user start awww-daemon.service
+# Polkit agent for GUI admin prompts (sudo apt install lxpolkit)
+exec lxpolkit
 
 # Restart waybar on config reload to pick up any waybar config changes
 # Use exec_always with a delay to ensure SWAYSOCK is imported first
 exec_always sleep 1 && systemctl --user import-environment SWAYSOCK && systemctl --user restart waybar
 
-# Wallpaper (requires awww-daemon.service to be running)
+# Wallpaper (the script starts the daemon if needed)
 exec sleep 2 && "$HOME/.config/sway/set-wallpaper.sh"
 
 # Dropbox
@@ -72,7 +72,7 @@ bindsym $mod+b exec ~/.config/waybar/scripts/toggle.sh
 bindsym $mod+v exec --no-startup-id $HOME/scripts/clipboard-history.sh
 
 bindsym $mod+a exec --no-startup-id $HOME/scripts/webapp-launcher.sh
-bindsym $mod+e exec $HOME/.config/hypr/scripts/yazi 2>/dev/null || echo "yazi not found"
+bindsym $mod+e exec $terminal -e $HOME/.cargo/bin/yazi
 bindsym $mod+Shift+s exec --no-startup-id $HOME/scripts/theme-pick.sh
 
 ### --- Navigation ---
@@ -102,7 +102,7 @@ bindsym $mod+Shift+v split v
 ### --- Fullscreen & layout toggle ---
 bindsym $mod+f exec $HOME/.config/sway/toggle-gaps-fullscreen.sh
 bindsym $mod+w layout tabbed
-bindsym $mod+e layout toggle split
+bindsym $mod+t layout toggle split
 
 ### --- Floating toggle ---
 bindsym $mod+Shift+space floating toggle
@@ -223,7 +223,7 @@ for_window [app_id="gnome-calculator"] floating enable
 for_window [title="Picture-in-Picture"] floating enable, sticky enable, resize set 640 360
 
 # Authentication dialogs
-for_window [app_id="polkit-gnome-authentication-agent-1"] floating enable
+for_window [app_id="lxpolkit"] floating enable
 for_window [title="^Authentication Required"] floating enable
 
 # Inhibit idle for fullscreen apps (video players, presentations)
@@ -264,7 +264,7 @@ input "2:10:TPPS/2_ALPS_TrackPoint" {
     pointer_accel 0.3
     accel_profile flat
     scroll_method on_button_down
-    scroll_button 275              # Middle button (button 2) for scrolling
+    scroll_button 274              # Middle button (BTN_MIDDLE) for scrolling
 }
 
 # Logitech Wireless Mouse
@@ -284,36 +284,11 @@ bindsym XF86AudioMicMute exec pactl set-source-mute @DEFAULT_SOURCE@ toggle
 bindsym XF86MonBrightnessUp exec brightnessctl set 10%+
 bindsym XF86MonBrightnessDown exec brightnessctl set 10%-
 
-### --- Catppuccin theme colors ---
-set $rosewater  #f5e0dc
-set $flamingo   #f2cdcd
-set $pink       #f5c2e7
-set $mauve      #cba6f7
-set $red        #f38ba8
-set $maroon     #eba0ac
-set $peach      #fab387
-set $yellow     #f9e2af
-set $green      #a6e3a1
-set $teal       #94e2d5
-set $sky        #89dceb
-set $sapphire   #74c7ec
-set $blue       #89b4fa
-set $lavender   #b4befe
-set $text       #cdd6f4
-set $subtext1   #bac2de
-set $subtext0   #a6adc8
-set $overlay2   #9399b2
-set $overlay1   #7f849c
-set $overlay0   #6c7086
-set $surface2   #585b70
-set $surface1   #45475a
-set $surface0   #313244
-set $base       #1e1e2e
-set $mantle     #181825
-set $crust      #11111b
+### --- Theme colors (written by theme-switch) ---
+include theme.conf
 
 ### --- Client colors ---
-client.focused           $overlay0 $base $lavender $rosewater $lavender
+client.focused           $overlay0 $base $border_accent $rosewater $border_accent
 client.focused_inactive  $overlay0 $base $overlay0 $rosewater $base
 client.unfocused         $overlay0 $base $overlay0 $rosewater $base
 client.urgent            $peach    $base $peach    $overlay0  $peach

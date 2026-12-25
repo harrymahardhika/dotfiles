@@ -1,16 +1,26 @@
 #!/usr/bin/env bash
+# swaylock in the active theme's colors and wallpaper (read at lock time)
 
-IMAGE=$(find -L "$HOME/wallpapers" -type f | shuf -n 1)
+THEME=$(cat "$HOME/.cache/theme-current" 2>/dev/null || echo mocha)
+PALETTE="$HOME/dotfiles/themes/palettes/$THEME.palette"
+[ -f "$PALETTE" ] || PALETTE="$HOME/dotfiles/themes/palettes/mocha.palette"
+
+color() { grep -m1 "^$1=" "$PALETTE" | cut -d= -f2 | awk '{print $1}'; }
+
+WALLPAPER_DIR="$HOME/wallpapers/$THEME"
+[ -d "$WALLPAPER_DIR" ] || WALLPAPER_DIR="$HOME/wallpapers"
+IMAGE=$(find -L "$WALLPAPER_DIR" -type f | shuf -n 1)
 
 swaylock \
+  -f \
   -i "$IMAGE" \
-  --color 1a1b26 \
+  --color "$(color base)" \
   --indicator-idle-visible \
   --indicator-radius 120 \
   --indicator-thickness 10 \
-  --ring-color 7aa2f7 \
-  --inside-color 1a1b26 \
-  --line-color 1a1b26 \
-  --key-hl-color 9ece6a \
-  --bs-hl-color f7768e \
-  --text-color c0caf5
+  --ring-color "$(color border_accent)" \
+  --inside-color "$(color base)" \
+  --line-color "$(color base)" \
+  --key-hl-color "$(color success)" \
+  --bs-hl-color "$(color error)" \
+  --text-color "$(color text)"

@@ -8,11 +8,11 @@
     "pulseaudio",
     "network",
     "custom/vpn",
-    "sway/submap",
+    "hyprland/submap",
     "custom/maximized",
     "custom/keyd_mods"
   ],
-  "modules-center": ["sway/workspaces"],
+  "modules-center": ["hyprland/workspaces"],
   "modules-right": [
     "memory",
     "cpu",
@@ -20,14 +20,14 @@
     "clock#time",
     "clock#date"
   ],
-  "sway/submap": {
+  "hyprland/submap": {
     "format": " {}"
   },
-  "sway/workspaces": {
+  "hyprland/workspaces": {
     "disable-scroll": true,
     "format": "{name}"
   },
-  "sway/window": {
+  "hyprland/window": {
     "format": "{}",
     "max-length": 60,
     "separate-outputs": true,

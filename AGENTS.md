@@ -38,6 +38,7 @@ Multi-theme, **mocha** is the default (see Theme Switching below). FZF colors li
 - Run `theme-switch apply <name> --dry` to preview. `apply` reloads services (mako/waybar/dunst), hyprctl, and terminals (kitty SIGUSR1, ghostty SIGUSR2; alacritty live-reloads).
 - Wallpapers live in `wallpapers/<theme>/` (mocha, kanagawa, tokyonight, rosepine, gruvbox). `theme-switch apply` randomizes a wallpaper from the active theme's subdir via `set-wallpaper.sh` (awww), which reads `~/.cache/theme-current` and falls back to `wallpapers/` root.
 - tmux: catppuccin/tmux only ships catppuccin flavors, so non-mocha themes inject a `# THEME-SWITCH @thm_* OVERRIDES` block at the end of `.tmux.conf` (after the tpm `run`). The plugin uses `set -ogq`, so leftovers are unset before re-sourcing.
+- Hyprland and Sway: `theme-switch` detects the running compositor for reload and wallpaper. Sway colors are generated into `.config/sway/theme.conf`. Waybar starts via `.config/waybar/scripts/launch.sh`; `sway-config.jsonc` only overrides the modules that differ from `config.jsonc` (Hyprland).
 - Payload names are short (`mocha`, `kanagawa`, `tokyonight`, `rosepine`, `gruvbox`) — not `catppuccin-mocha`.
 
 ## UII VPN
