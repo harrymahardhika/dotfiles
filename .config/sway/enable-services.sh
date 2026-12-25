@@ -20,7 +20,6 @@ systemctl --user enable swayidle.service
 systemctl --user enable cliphist.service
 systemctl --user enable dunst.service
 systemctl --user enable udiskie.service
-systemctl --user enable fix-usb.service
 
 # Enable battery warning timer
 systemctl --user enable battery-warning.timer
@@ -30,8 +29,8 @@ echo "Services enabled. They will start on next login."
 echo "Note: the wallpaper daemon is started by set-wallpaper.sh"
 echo ""
 echo "To start them now, run:"
-echo "  systemctl --user start waybar swayidle cliphist dunst udiskie fix-usb battery-warning.timer"
+echo "  systemctl --user start waybar swayidle cliphist dunst udiskie battery-warning.timer"
 echo ""
 echo "To check status:"
-echo "  systemctl --user status waybar swayidle cliphist dunst udiskie fix-usb"
+echo "  systemctl --user status waybar swayidle cliphist dunst udiskie"
 echo "  systemctl --user list-timers"
