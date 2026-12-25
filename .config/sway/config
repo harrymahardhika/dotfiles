@@ -72,6 +72,8 @@ bindsym $mod+b exec ~/.config/waybar/scripts/toggle.sh
 bindsym $mod+v exec --no-startup-id $HOME/scripts/clipboard-history.sh
 
 bindsym $mod+a exec --no-startup-id $HOME/scripts/webapp-launcher.sh
+bindsym $mod+e exec $HOME/.config/hypr/scripts/yazi 2>/dev/null || echo "yazi not found"
+bindsym $mod+Shift+s exec --no-startup-id $HOME/scripts/theme-pick.sh
 
 ### --- Navigation ---
 bindsym $mod+h focus left
