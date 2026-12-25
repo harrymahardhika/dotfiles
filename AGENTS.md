@@ -4,7 +4,7 @@
 
 `stow .` from `~/dotfiles` symlinks everything to `~`. `.stow-local-ignore` skips `.antidote` and `.git`. After editing a config, the change is live immediately — no re-stow needed.
 
-Configs for software not currently installed (wezterm, sway, polybar, wofi) live in `archive/dead-configs/` and are **not** stowed. Restore with `git mv archive/dead-configs/<name> .config/<name>` if you install the software again.
+Configs for software not currently installed (wezterm, polybar, wofi) live in `archive/dead-configs/` and are **not** stowed. Restore with `git mv archive/dead-configs/<name> .config/<name>` if you install the software again.
 
 ## ZSH Loading Order
 

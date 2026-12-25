@@ -24,9 +24,11 @@ dotfiles/
 ├── .config/             # XDG-compliant application configs
 │   ├── alacritty/       # Terminal emulator
 │   ├── hypr/            # Hyprland (Wayland WM)
+│   ├── i3/              # i3wm (X11 WM)
 │   ├── kitty/           # Kitty terminal
 │   ├── lazygit/         # Git TUI
 │   ├── rofi/            # App launcher (X11)
+│   ├── sway/            # Sway (Wayland WM)
 │   ├── waybar/          # Status bar (Wayland)
 │   ├── yazi/            # File manager TUI
 │   └── ...              # 30+ other configs
