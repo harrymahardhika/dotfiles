@@ -2,7 +2,12 @@
 
 # Remember what was focused before rofi steals it, so we know which paste
 # combo to send afterward (terminals use Ctrl+Shift+V, everything else Ctrl+V)
-active_class=$(hyprctl activewindow -j | jq -r '.class // empty')
+if [ -n "${HYPRLAND_INSTANCE_SIGNATURE:-}" ]; then
+	active_class=$(hyprctl activewindow -j | jq -r '.class // empty')
+else
+	# sway: app_id for Wayland windows, window class for XWayland ones
+	active_class=$(swaymsg -t get_tree | jq -r '.. | objects | select(.focused? == true) | .app_id // .window_properties.class // empty')
+fi
 
 # Choose from history with rofi
 chosen=$(cliphist list | rofi -dmenu -i -p "Clipboard" -theme-str 'window {width: 50%; height: 600px;}' -theme-str 'listview {columns: 1; lines: 15;}')
