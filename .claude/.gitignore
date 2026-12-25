@@ -1,1 +1,7 @@
-*.local.json
+# Ignore everything Claude Code writes; track only what's listed here
+*
+!.gitignore
+!settings.json
+!statusline-command.sh
+!agents/
+!agents/**
