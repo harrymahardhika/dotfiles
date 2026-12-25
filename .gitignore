@@ -26,3 +26,4 @@ nvim-configs/*/lazy-lock.json
 .config/herdr/session.json
 .config/herdr/session-snapshots/
 .config/herdr/.plugins.lock
+.config/herdr/herdr.sock.agent
