@@ -228,7 +228,16 @@ fi
 # Update Composer
 if command -v composer &> /dev/null; then
     echo "🎼 Updating Composer..."
-    composer global self-update --quiet || echo "⚠️  Composer self-update failed, skipping..."
+    # On Arch pacman owns composer. A hand-installed, root-owned binary needs sudo
+    # (-H keeps root from writing into the user's Composer cache).
+    if [ ! -f /etc/arch-release ]; then
+        composer_bin=$(command -v composer)
+        if [ -w "$composer_bin" ] && [ -w "$(dirname "$composer_bin")" ]; then
+            composer self-update --quiet || echo "⚠️  Composer self-update failed, skipping..."
+        else
+            sudo -H "$composer_bin" self-update --no-plugins --quiet || echo "⚠️  Composer self-update failed, skipping..."
+        fi
+    fi
     composer global update --no-progress --profile || echo "⚠️  Composer global update failed, skipping..."
 fi
 
