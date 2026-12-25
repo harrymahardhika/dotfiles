@@ -52,6 +52,31 @@ docker ps --format '{{.Names}} {{.Ports}}'
 SWAYSOCK=$(ls /run/user/$(id -u)/sway-ipc.*.sock) swaymsg output eDP-1 enable
 ```
 
+## Trimming (2026-12-25)
+
+The laptop is still used as a backup desktop, so Sway, GDM and GNOME stay.
+
+Disabled services:
+
+```sh
+# undo with `enable --now` instead of `disable --now`
+sudo systemctl disable --now cups.service cups.socket cups.path \
+  cups-browsed.service ModemManager.service gnome-remote-desktop.service \
+  kerneloops.service
+```
+
+Removed apps (reinstall with `apt`; some need their vendor repository or `.deb`):
+Insomnia, DBeaver, Valentina Studio (`vstudio`), Brave, qutebrowser, i3
+(`i3 i3-wm i3status i3lock`), polybar, wofi, WezTerm, Obsidian, Zoom, Discord,
+Vesktop, Firefox (apt and snap), GIMP, VLC.
+
+- Zen is the default browser.
+- Firefox data is in `snap saved` set 2 until it expires (about 31 days). To
+  restore it, reinstall the snap, then run `sudo snap restore 2`.
+- There is no video player or graphical database client.
+
+Also cleared the `phpactor`, `npm` and browser caches; they rebuild on use.
+
 ## Open items
 
 ### Verify
