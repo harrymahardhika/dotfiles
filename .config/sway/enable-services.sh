@@ -14,22 +14,20 @@ systemctl --user daemon-reload
 echo ""
 echo "Step 3: Enabling sway systemd user services..."
 
-# Enable services (the wallpaper daemon is started by set-wallpaper.sh)
-systemctl --user enable waybar.service
-systemctl --user enable swayidle.service
-systemctl --user enable cliphist.service
-systemctl --user enable dunst.service
-systemctl --user enable udiskie.service
+# Other services are started by the sway config once the session is ready.
+
+# Stow links some of them into default.target, which starts them before sway is
+# ready. Remove those links on this machine.
+for unit in waybar swayidle cliphist dunst udiskie; do
+  rm -f "$HOME/.config/systemd/user/default.target.wants/$unit.service"
+done
+systemctl --user daemon-reload
 
 # Enable battery warning timer
 systemctl --user enable battery-warning.timer
 
 echo ""
-echo "Services enabled. They will start on next login."
-echo "Note: the wallpaper daemon is started by set-wallpaper.sh"
-echo ""
-echo "To start them now, run:"
-echo "  systemctl --user start waybar swayidle cliphist dunst udiskie battery-warning.timer"
+echo "Timer enabled. Log in to sway again to start the other services."
 echo ""
 echo "To check status:"
 echo "  systemctl --user status waybar swayidle cliphist dunst udiskie"

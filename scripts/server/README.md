@@ -77,6 +77,31 @@ Vesktop, Firefox (apt and snap), GIMP, VLC.
 
 Also cleared the `phpactor`, `npm` and browser caches; they rebuild on use.
 
+### Second pass (2026-12-26)
+
+```sh
+# undo with `enable --now` instead of `disable --now`
+sudo systemctl disable --now apport.service apport-autoreport.path \
+  apport-autoreport.timer apport-forward.socket whoopsie.path openvpn.service \
+  php8.2-fpm.service php8.3-fpm.service
+```
+
+- Ran `apt autoremove`, purged the leftover configs of removed apps, and removed
+  old snap revisions.
+- Journal capped at 200 MB in `/etc/systemd/journald.conf.d/size.conf`; delete
+  the file and restart `systemd-journald` to undo.
+- PHP 8.2 and 8.3 CLI stay installed; the nginx sites use 8.4.
+- Keep `dnsmasq`: `systemd-resolved` sends `.test` lookups to it.
+- `meilisearch`, `postgres-16` and `redis` now restart automatically
+  (`docker update --restart no <name>` to undo).
+- Removed Dropbox. It was not linked to an account. `~/Dropbox` is kept as a
+  plain local folder, which `.config/note.yaml` still uses for notes.
+- Removed the Brave, WezTerm, Mozilla and Dropbox apt sources, with unused keys
+  and pins. Add the Mozilla source back before installing Firefox with `apt`, or
+  Ubuntu installs the snap.
+- pacstall rebuilds (for example `fastfetch-git`) reinstall build dependencies.
+  Clear them with `sudo apt autoremove`.
+
 ## Open items
 
 ### Verify
@@ -94,8 +119,6 @@ Also cleared the `phpactor`, `npm` and browser caches; they rebuild on use.
 - [ ] **Backups:** dump the databases in Docker volumes, copy them and important
       files off this machine (destination undecided), and test a restore
 - [ ] Two-factor authentication on the Cloudflare account
-- [ ] Restart containers after reboot:
-      `docker update --restart unless-stopped meilisearch postgres-16 redis`
 - [ ] Firewall: `sudo ufw allow OpenSSH && sudo ufw enable` (blocks other devices
       from everything except SSH)
 - [ ] nginx `.test` sites are reachable on the local network; limit to localhost
