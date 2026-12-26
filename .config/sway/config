@@ -41,11 +41,12 @@ set $file_manager nautilus
 
 ### --- Autostart applications ---
 # Systemd services handle: waybar, swayidle, cliphist, dunst, udiskie, battery-warning
-# Enable them with: systemctl --user enable waybar swayidle cliphist dunst udiskie battery-warning.timer
+# Only battery-warning.timer is enabled. The others are started below, because they
+# crash if systemd starts them before the compositor's environment exists.
 # Note: the wallpaper daemon is started by set-wallpaper.sh
 
 # Session environment - import variables to systemd
-exec systemctl --user import-environment XDG_SESSION_TYPE XDG_CURRENT_DESKTOP WAYLAND_DISPLAY SWAYSOCK
+exec systemctl --user import-environment XDG_SESSION_TYPE XDG_CURRENT_DESKTOP WAYLAND_DISPLAY DISPLAY SWAYSOCK && systemctl --user reset-failed && systemctl --user restart swayidle cliphist dunst udiskie
 exec $HOME/scripts/set-gtk-dark-mode.sh
 exec systemctl --user restart xdg-desktop-portal-gtk.service xdg-desktop-portal.service
 
@@ -59,8 +60,6 @@ exec_always sleep 1 && systemctl --user import-environment SWAYSOCK && systemctl
 # Wallpaper (the script starts the daemon if needed)
 exec sleep 2 && "$HOME/.config/sway/set-wallpaper.sh"
 
-# Dropbox
-exec dropbox start
 
 ### --- Keybindings ---
 floating_modifier $mod
