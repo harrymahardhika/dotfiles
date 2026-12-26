@@ -1,10 +1,10 @@
 [Default Applications]
-x-scheme-handler/http=zen-browser.desktop
-x-scheme-handler/https=zen-browser.desktop
-x-scheme-handler/about=zen-browser.desktop
-x-scheme-handler/unknown=zen-browser.desktop
+x-scheme-handler/http=zen.desktop;zen-browser.desktop
+x-scheme-handler/https=zen.desktop;zen-browser.desktop
+x-scheme-handler/about=zen.desktop;zen-browser.desktop
+x-scheme-handler/unknown=zen.desktop;zen-browser.desktop
 x-scheme-handler/mailto=zen.desktop
-text/html=zen-browser.desktop
+text/html=zen.desktop;zen-browser.desktop
 inode/directory=org.gnome.Nautilus.desktop
 text/plain=dev.zed.Zed.desktop
 application/json=dev.zed.Zed.desktop
@@ -13,7 +13,7 @@ application/pdf=org.gnome.Evince.desktop
 image/png=org.gnome.eog.desktop
 image/jpeg=org.gnome.eog.desktop
 image/gif=org.gnome.eog.desktop
-x-scheme-handler/discord=discord.desktop
+x-scheme-handler/discord=vesktop.desktop
 x-scheme-handler/antigravity=antigravity.desktop
 x-scheme-handler/claude-cli=claude-code-url-handler.desktop
 x-scheme-handler/web+msteams=teams-for-linux.desktop
