@@ -9,7 +9,7 @@
 
 # Top-level keys must stay above the first [table].
 add_newline = false # blank line between prompts is handled in .zshrc
-palette = 'catppuccin_mocha'
+palette = 'kanagawa'
 
 format = """
 $hostname\
