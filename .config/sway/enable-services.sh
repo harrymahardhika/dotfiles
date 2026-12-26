@@ -3,6 +3,22 @@
 
 set -euo pipefail
 
+# Refuse to run where removing the autostart links would break another desktop.
+# XDG_CURRENT_DESKTOP is empty on a TTY or over SSH, which is fine.
+problem=""
+if ! command -v sway >/dev/null 2>&1; then
+  problem="sway is not installed"
+elif [[ -n "${XDG_CURRENT_DESKTOP:-}" && "${XDG_CURRENT_DESKTOP,,}" != *sway* ]]; then
+  problem="the current desktop is $XDG_CURRENT_DESKTOP, not sway"
+fi
+
+if [[ -n "$problem" && "${1:-}" != "--force" ]]; then
+  echo "Warning: $problem." >&2
+  echo "This script removes the default.target autostart links for waybar, udiskie and others." >&2
+  echo "Nothing was changed. To run it anyway: $0 --force" >&2
+  exit 1
+fi
+
 echo "Step 1: Restowing dotfiles to create systemd service symlinks..."
 cd ~/dotfiles
 stow --restow .
