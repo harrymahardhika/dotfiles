@@ -3,8 +3,36 @@ onboarding = false
 prefix = "ctrl+a"
 goto = "prefix+s"
 settings = "prefix+."
-next_tab = ["prefix+n", "ctrl+alt+]"]
-previous_tab = ["prefix+p", "ctrl+alt+["]
+reload_config = "prefix+shift+r"
+
+# Mirror tmux splits, window switching and resizing
+split_vertical = ["prefix+v", "prefix+%"]
+split_horizontal = ["prefix+minus", "prefix+\""]
+next_tab = ["prefix+n", "ctrl+alt+]", "shift+right"]
+previous_tab = ["prefix+p", "ctrl+alt+[", "shift+left"]
+move_tab_previous = "ctrl+alt+shift+h"
+move_tab_next = "ctrl+alt+shift+l"
+resize_pane_left = "alt+left"
+resize_pane_down = "alt+down"
+resize_pane_up = "alt+up"
+resize_pane_right = "alt+right"
+
+# Panes and agents
+last_pane = "prefix+;"
+next_agent = "prefix+a"
+focus_agent = "prefix+alt+1..9"
+
+[[keys.command]]
+key = "prefix+alt+g"
+type = "popup"
+command = "lazygit"
+width = "90%"
+height = "90%"
+
+[[keys.command]]
+key = "prefix+alt+r"
+type = "plugin_action"
+command = "persiyanov.reviewr.toggle"
 
 [ui.sound]
 enabled = false
@@ -18,33 +46,8 @@ auto_switch = false
 
 [ui]
 show_agent_labels_on_pane_borders = true
+status_indicators = "symbols"
+agent_panel_sort = "priority"
 
-status_indicators = "dots"
 [experimental]
 pane_history = false
-
-# Pane layout keybindings (mimic tmux)
-# Requires: herdr plugin install github:iurysza/herdr-pane-layouts
-[[keys.command]]
-key = "prefix+space"
-command = "herdr plugin action invoke cycle"
-
-[[keys.command]]
-key = "prefix+="
-command = "herdr plugin action invoke equalize"
-
-[[keys.command]]
-key = "prefix+alt+h"
-command = "herdr plugin action invoke resize-left"
-
-[[keys.command]]
-key = "prefix+alt+j"
-command = "herdr plugin action invoke resize-down"
-
-[[keys.command]]
-key = "prefix+alt+k"
-command = "herdr plugin action invoke resize-up"
-
-[[keys.command]]
-key = "prefix+alt+l"
-command = "herdr plugin action invoke resize-right"
