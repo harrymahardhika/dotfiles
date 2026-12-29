@@ -1,7 +1,7 @@
 # Ship it! (starship config)
 # https://starship.rs/
 #
-# Single line: context and input together.
+# Single line: where you are on the left, run details and runtimes on the right.
 # Icons are written as \u escapes so editors can't mangle them.
 # Every module ends with one space; keep it that way for even spacing.
 
@@ -17,13 +17,16 @@ $directory\
 $git_branch\
 $git_state\
 $git_status\
+$jobs\
+$character"""
+
+right_format = """
+$status\
+$cmd_duration\
 $php\
 $nodejs\
 $golang\
-$docker_context\
-$jobs\
-$cmd_duration\
-$character"""
+$docker_context"""
 
 [hostname]
 ssh_only = true
@@ -36,8 +39,7 @@ format = "[$path]($style)[$read_only]($read_only_style) "
 style = "bold blue"
 read_only = " \uf023"
 read_only_style = "red"
-truncation_length = 3
-truncation_symbol = "\u2026/"
+truncation_length = 1 # current directory only
 
 [git_branch]
 symbol = "\ue0a0 "
@@ -90,6 +92,12 @@ symbol = "\uf013 "
 format = "[$symbol$number]($style) "
 style = "teal"
 
+[status]
+disabled = false
+format = "[$symbol$status]($style) "
+symbol = "\u2718 "
+style = "red"
+
 [cmd_duration]
 min_time = 2000
 format = "[\uf252 $duration]($style) "
@@ -99,6 +107,25 @@ style = "overlay1"
 success_symbol = "[\u276f](bold green)"
 error_symbol = "[\u276f](bold red)"
 vimcmd_symbol = "[\u276e](bold mauve)"
+
+# Claude Code statusline, rendered by ~/.claude/statusline-command.sh, which
+# appends the 5h/7d plan limits (starship has no module for those).
+[profiles]
+claude-code = "$directory$git_branch$git_state$git_status$claude_model$claude_context"
+
+[claude_model]
+symbol = "\U000F09D1 "
+format = "[$symbol$model( $effort)]($style) "
+style = "lavender"
+
+[claude_context]
+format = "[$gauge $percentage]($style) "
+gauge_width = 5
+display = [
+  { threshold = 0, style = "green" },
+  { threshold = 70, style = "yellow" },
+  { threshold = 90, style = "red" },
+]
 
 [palettes.catppuccin_mocha]
 blue = '#89b4fa'
