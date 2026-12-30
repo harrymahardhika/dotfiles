@@ -31,7 +31,7 @@ $docker_context"""
 [hostname]
 ssh_only = true
 ssh_symbol = "\uf489 "
-format = "[$ssh_symbol$hostname]($style) "
+format = "[$ssh_symbol $hostname]($style) "
 style = "bold yellow"
 
 [directory]
