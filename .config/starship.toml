@@ -9,6 +9,7 @@
 
 # Top-level keys must stay above the first [table].
 add_newline = false # blank line between prompts is handled in .zshrc
+command_timeout = 2000 # ms; default 500 is occasionally too short for a cold php start
 palette = 'catppuccin_mocha'
 
 format = """
