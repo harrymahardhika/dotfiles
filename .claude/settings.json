@@ -76,7 +76,7 @@
   "effortLevel": "medium",
   "modelSettings": {
     "claude-opus-5-6": {
-      "effortLevel": "low"
+      "effortLevel": "medium"
     }
   },
   "prefersReducedMotion": true,
