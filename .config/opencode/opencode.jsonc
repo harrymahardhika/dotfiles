@@ -7,7 +7,11 @@
   "snapshot": true,
   "share": "manual",
   "autoupdate": "notify",
-  "instructions": ["../../AGENTS.md", "../../CLAUDE.md"],
+  "instructions": [
+    "~/Code/harness/claude/common/CLAUDE.md",
+    "../../AGENTS.md",
+    "../../CLAUDE.md"
+  ],
 
   "references": {
     "dotfiles": { "path": "../../", "description": "The dotfiles repo: theme-switch system, scripts, nvim-configs." },
@@ -17,7 +21,12 @@
   },
 
   "permission": {
-    "read": "allow",
+    "read": {
+      "*": "allow",
+      "*.env": "ask",
+      "*.env.*": "ask",
+      "*.env.example": "allow"
+    },
     "glob": "allow",
     "grep": "allow",
     "list": "allow",
@@ -26,20 +35,29 @@
     "websearch": "allow",
     "task": "allow",
     "external_directory": { "~/**": "allow", "*": "ask" },
+    // The last matching rule wins: keep "ask" rules below "*", and "deny" last.
+    // Mirrors ~/Code/harness/hooks/guard-destructive-bash.sh.
     "bash": {
       "*": "allow",
-      "rm -rf / *": "deny",
-      "rm -rf *": "ask",
-      "sudo rm -rf *": "ask",
-      "git push --force*": "ask",
-      "git push -f*": "ask",
-      "git reset --hard*": "ask",
-      "git clean -f*": "ask",
+      "*rm -*r*f*": "ask",
+      "*rm -*f*r*": "ask",
+      "*rm *--recursive*": "ask",
+      "git *push*--force*": "ask",
+      "git *push* -f*": "ask",
+      "git *push* +*": "ask",
+      "git *reset*--hard*": "ask",
+      "git *commit*--amend*": "ask",
+      "git *clean* -*f*": "ask",
+      "*artisan *migrate:fresh*": "ask",
+      "*artisan *migrate:reset*": "ask",
+      "*artisan *db:wipe*": "ask",
       "dd *": "ask",
       "mkfs*": "ask",
       "shutdown*": "ask",
       "reboot*": "ask",
-      "poweroff*": "ask"
+      "poweroff*": "ask",
+      "rm -rf / *": "deny",
+      "sudo rm -rf / *": "deny"
     }
   },
 
